@@ -98,7 +98,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 50px;color:var(--sub);fon
 <script>
 // Google Sheet "TapSprout feedback" through its Apps Script web app (source: Marketing/site-feedback.gs in the app's repo).
 // While this is empty, the page says the form opens soon instead of losing anyone's message.
-const FEEDBACK_URL = "";
+const FEEDBACK_URL = "https://script.google.com/macros/s/AKfycbwdnkTnRsTWkZeMCQ9YgcOqYjSo1K6OHCWtBo9-lkgMof8MeROvnQ7CsZn7ZnfWlZlH/exec";
 (() => {
   const $ = id => document.getElementById(id), form = $("f"), status = $("status"), send = $("send");
   if (!FEEDBACK_URL) return;
