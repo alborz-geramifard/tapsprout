@@ -23,10 +23,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 ui-rounded,-ap
 h1,h2{letter-spacing:-.03em;line-height:1.04;margin:0}h1{font-size:clamp(2.9rem,8vw,4.9rem);margin-bottom:18px}h2{font-size:clamp(2.1rem,5.6vw,3.7rem)}
 .g{background:linear-gradient(90deg,var(--green),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
 p{margin:0 0 14px}.sub{color:var(--sub)}.small{font-size:.85rem;color:var(--sub)}:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
-header{display:flex;align-items:center;gap:12px;padding:20px 0;font-weight:700;font-size:1.15rem}header img{border-radius:10px}
+.brand{display:flex;align-items:center;gap:.36em;margin-bottom:.5em;font-weight:700;letter-spacing:-.03em;line-height:1;font-size:clamp(2.5rem,6.6vw,4rem)}.brand img{width:1.62em;height:1.62em;border-radius:.37em;box-shadow:0 0 1.5em #ff6a3d73}
 .btn{display:inline-block;background:linear-gradient(90deg,#ff8a2b,#ff3f74);color:#fff;font-weight:700;text-decoration:none;border:0;border-radius:99px;padding:15px 28px;cursor:pointer;text-shadow:0 1px 2px #0006;transition:transform .2s}.btn:hover{transform:scale(1.04)}.btn:active{transform:scale(.97)}
 .btn:disabled{background:#2a352d;color:var(--sub);text-shadow:none;cursor:not-allowed;transform:none}.quiet{background:none;border:1px solid #55665a;margin-left:8px}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:20px 0 60px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:56px 0 60px}
 .hero video{width:100%;max-width:320px;aspect-ratio:9/16;border-radius:30px;border:1px solid var(--line);display:block;margin:auto;background:#000;box-shadow:0 0 110px #4fe07a33}
 .rise{animation:rise .8s both cubic-bezier(.2,.8,.2,1);animation-delay:calc(var(--d,0)*.1s)}@keyframes rise{from{opacity:0;transform:translateY(26px)}}
 
@@ -88,7 +88,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 120px;color:var(--sub);fo
 .bar{position:fixed;z-index:20;left:50%;bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;padding:8px 8px 8px 12px;border-radius:99px;background:#1b231ee6;border:1px solid #ffffff2e;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-weight:700;translate:-50% 160%;visibility:hidden;transition:translate .5s cubic-bezier(.2,.9,.2,1),visibility .5s}.bar.show{translate:-50% 0;visibility:visible}.bar img{border-radius:9px}.bar .btn{padding:10px 20px}
 #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 @media(min-width:801px){.bar{left:max(22px,50vw - 518px);translate:0 160%}.bar.show{translate:0 0}}
-@media(max-width:800px){.hero{grid-template-columns:1fr;gap:26px;padding-bottom:30px}.hero video{max-width:270px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:26px;padding:28px 0 30px}.hero video{max-width:270px}
 .tour{grid-template-columns:minmax(0,1fr)}.stick,.steps{grid-column:1}.stick{place-items:start center;padding-top:16px}.stick::before{top:0}.phone{--h:min(66vh,66svh,100svh - 265px,560px)}.watch{top:19svh;width:min(56vw,30svh)}.dots{right:-10px;top:36%}
 .steps{position:relative;z-index:2;pointer-events:none}.step{justify-content:flex-end;text-align:center;padding-bottom:88px;opacity:0}.step p{margin-top:6px;font-size:1.05rem}.step h2{font-size:clamp(1.9rem,8.6vw,2.5rem)}
 .end{padding:70px 0}.fbg{grid-template-columns:minmax(0,1fr);gap:0}#buddy{height:170px;grid-row:1}}
@@ -97,9 +97,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 120px;color:var(--sub);fo
 </style>
 </head>
 <body><canvas id="sky" aria-hidden="true"></canvas><div class="wrap">
-<header class="rise"><img src="img/icon.png" alt="" width="42" height="42">TapSprout</header>
 <main>
 <div class="hero"><div>
+  <div class="brand rise"><img src="img/icon.png" alt="" width="104" height="104">TapSprout</div>
   <h1 class="rise" style="--d:1">Build a habit.<br><span class="g">Watch it grow.</span></h1>
   <p class="sub rise" style="--d:2">A habit app for iPhone. One tap a day grows your Sproutling.</p>
   <p class="rise" style="--d:3">🔒 No account. No ads. No tracking.</p>
