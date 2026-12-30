@@ -27,7 +27,7 @@ header{display:flex;align-items:center;gap:12px;padding:20px 0;font-weight:700;f
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:24px 0 70px}
 .hero video{width:100%;max-width:320px;aspect-ratio:9/16;border-radius:30px;border:1px solid var(--line);display:block;margin:auto;background:#000;box-shadow:0 0 110px #4fe07a33}
 .btn{display:inline-block;background:linear-gradient(90deg,#ff8a2b,#ff3f74);color:#fff;font:inherit;font-weight:700;text-decoration:none;border:0;border-radius:99px;padding:15px 28px;cursor:pointer;text-shadow:0 1px 2px #0006}
-.btn:disabled{opacity:.6}.quiet{background:none;border:1px solid #55665a;margin-left:8px}
+.btn:disabled{background:#2a352d;color:var(--sub);text-shadow:none;cursor:not-allowed}.quiet{background:none;border:1px solid #55665a;margin-left:8px}
 section{padding:64px 0;border-top:1px solid var(--line)}
 .grow{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:end;list-style:none;padding:0;margin:34px 0 0;text-align:center}.grow img{width:100%;height:190px;object-fit:contain;object-position:bottom}.grow li:nth-child(1) img{height:115px}.grow li:nth-child(2) img{height:135px}.grow li:nth-child(3) img{height:150px}.grow li:nth-child(4) img{height:170px}.grow b{display:block;margin-top:10px}
 .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}.shots img{width:100%;height:auto;border-radius:22px;border:1px solid var(--line);display:block}
@@ -37,7 +37,7 @@ fieldset{border:0;padding:0;margin:0 0 20px}legend,label.t{font-weight:700;paddi
 .feel input{position:absolute;opacity:0}.feel label:has(:checked){border-color:var(--green);background:#7fe07a1f}.feel label:has(:focus-visible){outline:3px solid var(--teal)}
 textarea,input[type=text],input[type=email]{width:100%;background:#0d120f;color:var(--ink);border:1px solid #55665a;border-radius:14px;padding:13px;font:inherit}textarea{min-height:130px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-.hp{position:absolute;left:-9999px}#status{min-height:1.5em;margin:14px 0 0}[hidden]{display:none!important}
+.hp{position:absolute;left:-9999px}#status{min-height:1.5em;margin:14px 0}[hidden]{display:none!important}
 footer{border-top:1px solid var(--line);padding:28px 0 50px;color:var(--sub);font-size:.9rem}
 @media(max-width:780px){.hero{grid-template-columns:1fr;padding-bottom:50px}.grow{grid-template-columns:repeat(3,1fr);row-gap:26px}.grow img,.grow li img{height:130px!important}.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-22px;padding-right:22px}.shots img{width:68vw;max-width:270px;flex:none;scroll-snap-align:start}section{padding:48px 0}.quiet{margin:10px 0 0}}
 @media(max-width:440px){.two{grid-template-columns:1fr}form,.done{padding:20px}}
@@ -73,21 +73,21 @@ footer{border-top:1px solid var(--line);padding:28px 0 50px;color:var(--sub);fon
 <img src="img/stone.webp" width="598" height="1300" loading="lazy" alt="Missed a day? Save your streak. Earn tokens and spend them on Freeze Stones.">
 <img src="img/private.webp" width="598" height="1300" loading="lazy" alt="Your habits stay private: on your device, no account, no ads, no tracking."></div></section>
 
-<section id="feedback"><h2>Tell me what to <span class="g">fix.</span></h2>
-<p class="sub">TapSprout doesn't track you, so this is the only way I find out. Every message comes straight to me.</p>
+<section id="feedback"><h2>Share your <span class="g">feedback.</span></h2>
+<p class="sub">Thoughts, ideas, questions, anything. Every message comes straight to me.</p>
 <p class="done" id="soon">The feedback form opens here soon.</p>
 <form id="f" hidden novalidate>
   <fieldset><legend>How is it going?</legend><div class="feel">
     <label><input type="radio" name="feeling" value="Love it"><span aria-hidden="true">😍</span>Love it</label>
     <label><input type="radio" name="feeling" value="It's okay"><span aria-hidden="true">🙂</span>It's okay</label>
     <label><input type="radio" name="feeling" value="Not for me"><span aria-hidden="true">😕</span>Not for me</label></div></fieldset>
-  <label class="t" for="msg">What nearly made you stop, or what's missing?</label>
+  <label class="t" for="msg">Your feedback</label>
   <textarea id="msg" name="msg" maxlength="2000" dir="auto" required></textarea>
   <div class="two"><div><label class="t" for="name">Name <span class="small">optional</span></label><input type="text" id="name" name="name" maxlength="60" dir="auto" autocomplete="name"></div>
-  <div><label class="t" for="email">Email <span class="small">if you'd like a reply</span></label><input type="email" id="email" name="email" maxlength="120" autocomplete="email"></div></div>
+  <div><label class="t" for="email">Email <span class="small">optional</span></label><input type="email" id="email" name="email" maxlength="120" autocomplete="email"></div></div>
   <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <button class="btn" id="send">Send feedback</button>
-  <p id="status" role="status"></p>
+  <button class="btn" id="send" disabled aria-describedby="status">Send feedback</button>
+  <p id="status" role="status" class="sub"></p>
   <p class="small" style="margin:0">Saved in a private Google Sheet: what you type here, the time, and the tag on the link that brought you, if it had one. Never shown publicly, and your email is only used to reply.</p>
 </form>
 <div class="done" id="thanks" tabindex="-1" hidden><h3 style="margin:0 0 6px;font-size:1.4rem">Thank you! 🌱</h3><p class="sub">Your message is in.</p><button class="btn quiet" style="margin:0" id="again">Send another</button></div>
@@ -106,18 +106,23 @@ const FEEDBACK_URL = "https://script.google.com/macros/s/AKfycbwdnkTnRsTWkZeMCQ9
   const from = (new URLSearchParams(location.search).get("from") || "").slice(0, 40); // e.g. ?from=linkedin
   const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
   let id = newId(); // kept until a message gets through, so a retry is never saved twice
+  const HINT = "Pick a face and write your feedback to send.";
+  const ready = () => !!form.querySelector("[name=feeling]:checked") && !!$("msg").value.trim();
+  let busy = false;
+  const update = () => { if (busy) return; send.disabled = !ready(); status.textContent = ready() ? "" : HINT; };
+  form.addEventListener("input", update); addEventListener("pageshow", update); update();
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
-    if (!d.msg.trim()) { status.textContent = "Write a few words first."; $("msg").focus(); return; }
+    if (busy) return;
+    if (!ready()) return update();
     if (!$("email").checkValidity()) { status.textContent = "That email doesn't look right."; $("email").focus(); return; }
-    send.disabled = true; status.textContent = "Sending…";
+    busy = send.disabled = true; status.textContent = "Sending…";
     try { // plain-text body: no CORS preflight, which Apps Script can't answer
       const r = await fetch(FEEDBACK_URL, { method: "POST", body: JSON.stringify({ ...d, from, id }) });
       if (!(await r.json()).ok) throw 0;
-      form.reset(); id = newId(); status.textContent = ""; form.hidden = true; $("thanks").hidden = false; $("thanks").focus();
-    } catch { status.textContent = "That didn't go through. Your message is still here, so please try again in a minute."; }
-    send.disabled = false;
+      busy = false; form.reset(); id = newId(); update(); form.hidden = true; $("thanks").hidden = false; $("thanks").focus();
+    } catch { busy = false; status.textContent = "That didn't go through. Your message is still here, so please try again in a minute."; send.disabled = false; }
   });
   $("again").onclick = () => { $("thanks").hidden = true; form.hidden = false; $("msg").focus(); };
 })();
