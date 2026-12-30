@@ -90,9 +90,12 @@ textarea,input[type=text],input[type=email]{width:100%;background:#0d120f;color:
 #buddy{position:relative;height:290px;container-type:inline-size}#buddy img{inset:auto 0 0;height:100%}
 footer{border-top:1px solid var(--line);padding:28px 0 120px;color:var(--sub);font-size:.9rem}
 .bar{position:fixed;z-index:20;left:50%;bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;padding:8px 8px 8px 12px;border-radius:99px;background:#1b231ee6;border:1px solid #ffffff2e;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-weight:700;translate:-50% 160%;visibility:hidden;transition:translate .5s cubic-bezier(.2,.9,.2,1),visibility .5s}.bar.show{translate:-50% 0;visibility:visible}.bar img{border-radius:9px}.bar .btn{padding:10px 20px}
+#sound{position:fixed;z-index:21;right:max(18px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:52px;height:52px;padding:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);background:#1b231ee6;border:1px solid #ffffff2e;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .25s var(--spring),background .25s,color .25s}#sound:hover{transform:scale(1.08)}#sound:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+#sound svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#sound .cone{fill:currentColor}#sound .w,#sound[aria-pressed=true] .x{display:none}#sound[aria-pressed=true] .w{display:block}#sound[aria-pressed=true]{background:var(--green);color:#0a0d0b;border-color:transparent}
+#sound.new::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--green);animation:ping 2.4s ease-out infinite}@keyframes ping{from{opacity:.9}70%,to{transform:scale(1.5);opacity:0}}
 #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 @media(min-width:801px){.bar{left:max(22px,50vw - 518px);translate:0 160%}.bar.show{translate:0 0}}
-@media(max-width:800px){.hero{grid-template-columns:1fr;gap:26px;padding:28px 0 30px}.hero video{max-width:270px}
+@media(max-width:800px){#sound{top:max(12px,env(safe-area-inset-top));bottom:auto;right:max(10px,env(safe-area-inset-right));width:46px;height:46px}.hero{grid-template-columns:1fr;gap:26px;padding:28px 0 30px}.hero video{max-width:270px}
 .tour{grid-template-columns:minmax(0,1fr)}.stick,.steps{grid-column:1}.stick{place-items:start center;padding-top:16px}.stick::before{top:0}.phone{--h:min(66vh,66svh,100svh - 265px,560px)}.watch{top:19svh;width:min(56vw,30svh)}.dots{right:-10px;top:36%}
 .steps{position:relative;z-index:2;pointer-events:none}.step,.in{justify-content:flex-end;text-align:center;padding-bottom:88px}.step{opacity:0}.step.long{padding:0}.step p{margin-top:6px;font-size:1.05rem}.step h2{font-size:clamp(1.9rem,8.6vw,2.5rem)}
 .end{padding:70px 0}.fbg{grid-template-columns:minmax(0,1fr);gap:0}#buddy{height:170px;grid-row:1}}
@@ -156,6 +159,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 120px;color:var(--sub);fo
 <footer>© 2026 Alborz Geramifard · <a href="https://alborz-geramifard.com/tracker-privacy/">Privacy policy</a></footer>
 </div>
 <div class="bar" id="bar"><img src="img/icon.png" alt="" width="36" height="36">TapSprout<a class="btn" href="https://apps.apple.com/app/id6816573986">Download</a></div>
+<button id="sound" class="new" type="button" aria-pressed="false" aria-label="Sound" title="Sound" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="cone" d="M4 9.5h3L11.5 6v12L7 14.5H4z"/><path class="w" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="x" d="m15.5 9.5 5 5m0-5-5 5"/></svg></button>
 <script>
 const fx = (() => {
   const $ = id => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -209,7 +213,8 @@ const fx = (() => {
     let i = 0, t = r.at; while (i < r.parts.length - 1 && t >= r.parts[i][1]) t -= r.parts[i++][1];
     if (i !== r.part) { r.turn(i); r.part = i; } r.show(r.parts[i][0], t);
   }
-  const FASTEST = 10; let ticking = false, before = 0, y = 0;
+  const FASTEST = 10; let pace = 1; // how fast the film runs just now
+  let ticking = false, before = 0, y = 0;
   function tick(t) { // scrolling, up or down, adds to the normal speed; scrolling through the whole step is worth the whole film
     const dt = Math.min(.05, Math.max(0, t - before) / 1000), r = reels[now]; before = t;
     const leaving = r && want > now && !r.done; // a film not yet seen to its end finishes fast before the phone moves on
@@ -218,6 +223,7 @@ const fx = (() => {
       const extra = leaving ? dt * (FASTEST - 1) : Math.min(dt * (FASTEST - 1), r.push * (1 - Math.exp(-dt / .16)));
       r.push = Math.max(0, r.push - extra); r.at += dt + extra;
       if (r.at >= r.len) { r.done = true; r.at = leaving ? r.len - .001 : r.at % r.len; }
+      if (dt) pace += ((dt + extra) / dt - pace) * .2;
       paint(r);
     }
     if (now !== want && !(leaving && !r.done)) {
@@ -251,6 +257,42 @@ const fx = (() => {
   new IntersectionObserver(([e]) => e.isIntersecting && $("end").classList.add("see"), { threshold: .3 }).observe($("end"));
   const film = $("film"); if (calm) { film.autoplay = false; film.pause(); }
   else new IntersectionObserver(([e]) => e.isIntersecting ? film.play().catch(() => {}) : film.pause()).observe(film);
+
+  /* sound: off until asked for (browsers insist), then each film's own sound, kept in step with it (made by Marketing/site-sounds.sh) */
+  (() => {
+    const btn = $("sound"), bufs = {}, NAMES = ["grow", "f00", "good", "f01", "bad", "f02", "comic", "f03", "f04"]; if (calm || !window.AudioContext) return;
+    btn.hidden = false; let ctx, on = false, voice = null, last = 0;
+    const get = n => bufs[n] ||= fetch(`sound/${n}.m4a`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).then(b => bufs[n] = b).catch(() => {});
+    function source() { // what is playing on the screen: [sound, second, speed]
+      if (reels[now]) { const r = reels[now]; let i = 0, t = r.at; while (i < r.parts.length - 1 && t >= r.parts[i][1]) t -= r.parts[i++][1]; return r.parts[i][0] === "?" ? null : [r.parts[i][0], t, pace]; }
+      if (now === 4) return comic.paused || !comic.currentTime ? null : ["comic", comic.currentTime, 1];
+      const b = film.getBoundingClientRect(), mid = b.top + b.height / 2; return film.paused || !film.currentTime || mid < 0 || mid > innerHeight ? null : ["grow", film.currentTime, 1];
+    }
+    function hush(fade) { if (!voice) return; const { node, gain } = voice; gain.gain.setTargetAtTime(0, ctx.currentTime, fade / 3); node.stop(ctx.currentTime + fade * 2); voice = null; }
+    function follow() {
+      if (!on) return; requestAnimationFrame(follow);
+      const t = ctx.currentTime, dt = t - last, want = source(); last = t; if (voice) voice.at += dt * voice.node.playbackRate.value;
+      if (!want) return hush(.4);
+      const [name, at, speed] = want, buf = bufs[name], same = voice && voice.name === name;
+      if (voice && !same) hush(.4);
+      if (speed > 3) return hush(.15); // too fast to be anything but noise
+      if (!buf) return get(name); if (buf.then) return;
+      if (same && Math.abs(voice.at - at) > .25) hush(.1);
+      if (at >= buf.duration - .05) return;
+      if (!voice) {
+        const node = ctx.createBufferSource(), gain = ctx.createGain(); node.buffer = buf; node.connect(gain).connect(ctx.destination);
+        gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(1, t + (at < .1 ? .01 : .12)); node.start(t, at); voice = { name, node, gain, at };
+      }
+      voice.node.playbackRate.value = Math.max(.5, speed + (at - voice.at)); // leans towards the film when they drift apart
+    }
+    btn.onclick = async () => {
+      on = !on; btn.setAttribute("aria-pressed", on); btn.classList.remove("new");
+      if (!on) { hush(.15); setTimeout(() => on || ctx.suspend(), 400); return; }
+      ctx ||= new AudioContext(); ctx.resume(); last = ctx.currentTime; const first = source(); if (first && first[0] === "grow") film.currentTime = 0; // its music from the top
+      requestAnimationFrame(follow); if (first) await get(first[0]); for (const n of NAMES) await get(n);
+    };
+    document.addEventListener("visibilitychange", () => { if (on) document.hidden ? ctx.suspend() : ctx.resume(); });
+  })();
 
   /* confetti, drawn only while there is some */
   const cv = $("sky"), c = cv.getContext("2d"); let bits = [], last = 0;
