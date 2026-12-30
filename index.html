@@ -32,6 +32,8 @@ p{margin:0 0 14px}.sub{color:var(--sub)}.small{font-size:.85rem;color:var(--sub)
 .hero video{cursor:pointer;width:100%;max-width:320px;aspect-ratio:9/16;border-radius:30px;border:1px solid var(--line);display:block;margin:auto;background:#000;box-shadow:0 0 110px #4fe07a33}
 .rise{animation:rise .8s both cubic-bezier(.2,.8,.2,1);animation-delay:calc(var(--d,0)*.1s)}@keyframes rise{from{opacity:0;transform:translateY(26px)}}
 
+.film{position:relative}.film i{position:absolute;left:50%;top:79%;translate:-50% -50%;width:92px;height:92px;border-radius:50%;background:linear-gradient(90deg,#ff8a2b,#ff3f74);box-shadow:0 10px 40px #000a;display:grid;place-items:center;pointer-events:none;opacity:0;scale:.6;transition:.3s var(--spring)}.film i::before{content:"";border:solid transparent;border-width:17px 0 17px 28px;border-left-color:#fff;margin-left:8px}.film.wait i{opacity:1;scale:1}.film.wait i::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #ff6a5a;animation:ping 2s ease-out infinite}@keyframes ping{from{opacity:.9}80%,to{transform:scale(1.6);opacity:0}}
+
 /* tour: the phone stays, the words scroll, each step switches the scene */
 .tour{position:relative;display:grid;grid-template-columns:1fr 1fr;--glow:#ff6a3d}
 .stick{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;grid-column:2;grid-row:1}
@@ -112,7 +114,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 120px;color:var(--sub);fo
   <!-- When TapSprout replaces Tapstreak on the App Store: delete the first sentence of the note below. -->
   <p class="rise" style="--d:4;margin-top:26px"><a class="btn" id="get" href="https://apps.apple.com/app/id6816573986">Download on the App Store</a> <a class="btn quiet" href="#feedback">Give feedback</a></p>
   <p class="small rise" style="--d:5">Today's version is called Tapstreak; the Sproutling comes with the next update. iOS 17 or later. Not in the EU yet.</p>
-</div><video class="rise" style="--d:3" id="film" src="film.mp4" poster="img/grow.jpg" preload="auto" playsinline tabindex="0" aria-label="The TapSprout film, 45 seconds. Press to pause or play."></video></div>
+</div><div class="film rise" style="--d:3" id="stage"><video id="film" src="film.mp4" poster="img/film.jpg" preload="auto" playsinline tabindex="0" aria-label="The TapSprout film, 45 seconds. Press to pause or play."></video><i aria-hidden="true"></i></div></div>
 
 <section class="tour" id="tour" aria-label="Features">
 <div class="stick" id="stick" aria-hidden="true"><div class="phone"><div class="screen"><div class="scene s1"><div class="widget"><span class="row tap" style="--p:#ff7a1a;--q:#ff3f74;--w:1.1s"><span>Meditate</span><i>✓</i></span><span class="row tap" style="--p:#7a3df0;--q:#c45cf0;--w:1.9s"><span>Workout</span><i>✓</i></span><span class="row open" style="--p:#1fa2ff;--q:#4fe0c0"><span>Read</span><i>+</i></span></div><div class="apps"><img src="img/icon.png" alt=""><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div><span class="finger" style="right:7cqw;top:20cqw"></span></div>
@@ -232,27 +234,31 @@ const fx = (() => {
   const seen = new Set(), bar = new IntersectionObserver(es => { es.forEach(e => seen[e.isIntersecting ? "add" : "delete"](e.target)); $("bar").classList.toggle("show", !seen.size); }, { rootMargin: "-90px 0px" });
   [$("get"), $("end"), $("feedback")].forEach(x => bar.observe(x));
   new IntersectionObserver(([e]) => e.isIntersecting && $("end").classList.add("see"), { threshold: .3 }).observe($("end"));
-  /* The two films with sound: the promo and the level-up. Where the browser won't start sound by itself,
-     they play silently until the first tap or key anywhere. */
-  let silent = false;
-  async function roll(v, wanted) { // false if it can't play at all
+  /* The two films with sound: the promo and the level-up. They start by themselves. Where the browser refuses sound
+     before the first tap or key, they play silently until then. The play button shows only when the promo isn't playing. */
+  let silent = false, begun = 0; const button = on => $("stage").classList.toggle("wait", on);
+  async function roll(v, wanted) { // false if it can't play now
     v.muted = silent;
     try { await v.play(); } catch (e) {
       if (e.name !== "NotAllowedError") return e.name === "AbortError"; // paused again meanwhile
-      if (silent) return false; silent = v.muted = true; if (wanted()) return roll(v, wanted);
+      if (silent && v.muted) { if (v === film) button(true); return false; } silent = true; if (wanted()) return roll(v, wanted); // e.g. an iPhone in Low Power Mode refuses both
     }
     return true;
   }
-  function firstTouch(e) {
-    if (!silent || ["Tab", "Shift", "Escape", "Meta", "Control", "Alt"].includes(e.key)) return; silent = false;
-    for (const v of [film, tide]) { v.muted = false; if (v.paused) { v.play().catch(() => {}); v.pause(); } } // iPhones allow sound per video, and only during a tap
-    if (rolling() && film.paused) roll(film, rolling);
-    if (rolling() && e.target === film) { e.stopPropagation(); e.preventDefault(); } // this tap was for the sound, not to pause
+  function firstTouch(e) { // a swipe or a lone Shift is not enough for the browser
+    if (!silent || (navigator.userActivation ? !navigator.userActivation.isActive : e.type === "touchend" || ["Tab", "Shift", "Escape", "Meta", "Control", "Alt"].includes(e.key))) return;
+    silent = false; begun = performance.now(); film.muted = tide.muted = false;
+    for (const v of [film, tide]) if (v.paused && !(v === film && rolling())) { v.play().catch(() => {}); v.pause(); } // iPhones allow sound per video, and only during a tap
+    if (rolling()) roll(film, rolling);
   }
-  ["click", "keydown"].forEach(g => addEventListener(g, firstTouch, true));
+  ["touchend", "pointerup", "click", "keydown"].forEach(g => addEventListener(g, firstTouch, true)); // iPhones send no click for a tap on plain text
 
   let stopped = calm, seenFilm = false; const rolling = () => seenFilm && !stopped; // stopped: by the visitor, or at its end
-  const press = () => { if (film.paused) { stopped = false; silent = false; roll(film, rolling); } else { stopped = true; film.pause(); } };
+  const press = () => {
+    if (performance.now() - begun < 700) return; // the tap that turned the sound on
+    if (film.paused) { stopped = silent = false; roll(film, rolling); } else { stopped = true; film.pause(); button(true); }
+  };
+  film.onplaying = () => button(false); button(calm);
   film.onclick = press; film.onkeydown = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); press(); } };
   film.onended = () => stopped = true; // rests on its last picture; a tap plays it again
   new IntersectionObserver(([e]) => { seenFilm = e.intersectionRatio >= .3; if (!seenFilm) film.pause(); else if (!stopped) roll(film, rolling); }, { threshold: [0, .3] }).observe(film);
