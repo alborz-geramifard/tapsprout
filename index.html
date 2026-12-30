@@ -4,75 +4,116 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<title>TapSprout: tap daily, grow a Sproutling</title>
-<meta name="description" content="An iPhone habit app. Tap once a day and your Sproutling grows with your streak. No account, no ads, no tracking.">
+<title>TapSprout: build a habit, watch it grow</title>
+<meta name="description" content="Build a habit on iPhone. Tap once a day and your Sproutling grows with your streak. No account, no ads, no tracking.">
 <link rel="canonical" href="https://alborz-geramifard.com/tapsprout/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="TapSprout: tap daily, grow a Sproutling">
-<meta property="og:description" content="Tap once a day and your Sproutling grows with your streak. No account, no ads, no tracking.">
+<meta property="og:title" content="TapSprout: build a habit, watch it grow">
+<meta property="og:description" content="Build a habit. Tap once a day and your Sproutling grows with your streak. No account, no ads, no tracking.">
 <meta property="og:url" content="https://alborz-geramifard.com/tapsprout/">
 <meta property="og:image" content="https://alborz-geramifard.com/tapsprout/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0d0b">
 <link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
 <style>
-:root{color-scheme:dark;--bg:#0a0d0b;--card:#151b17;--line:#2a352d;--ink:#f3f7f3;--sub:#a9b7ad;--green:#7fe07a;--teal:#4fe0c0;--hot:#ff7a3c}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 ui-rounded,-apple-system,system-ui,"Segoe UI",sans-serif;overflow-x:hidden}
-.wrap{max-width:1080px;margin:auto;padding:0 22px}a{color:var(--teal)}
-h1{font-size:clamp(2.7rem,8vw,4.8rem);line-height:1.03;letter-spacing:-.03em;margin:18px 0}h2{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
-.g{background:linear-gradient(90deg,var(--green),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
-p{margin:0 0 14px}.sub{color:var(--sub)}.small{font-size:.85rem;color:var(--sub)}
-header{display:flex;align-items:center;gap:12px;padding:20px 0;font-weight:700;font-size:1.15rem}header img{width:42px;border-radius:10px}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:24px 0 70px}
-.hero video{width:100%;max-width:320px;aspect-ratio:9/16;border-radius:30px;border:1px solid var(--line);display:block;margin:auto;background:#000;box-shadow:0 0 110px #4fe07a33}
-.btn{display:inline-block;background:linear-gradient(90deg,#ff8a2b,#ff3f74);color:#fff;font:inherit;font-weight:700;text-decoration:none;border:0;border-radius:99px;padding:15px 28px;cursor:pointer;text-shadow:0 1px 2px #0006}
-.btn:disabled{background:#2a352d;color:var(--sub);text-shadow:none;cursor:not-allowed}.quiet{background:none;border:1px solid #55665a;margin-left:8px}
-section{padding:64px 0;border-top:1px solid var(--line)}
-.grow{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:end;list-style:none;padding:0;margin:34px 0 0;text-align:center}.grow img{width:100%;height:190px;object-fit:contain;object-position:bottom}.grow li:nth-child(1) img{height:115px}.grow li:nth-child(2) img{height:135px}.grow li:nth-child(3) img{height:150px}.grow li:nth-child(4) img{height:170px}.grow b{display:block;margin-top:10px}
-.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.shots img{width:100%;height:auto;border-radius:22px;border:1px solid var(--line);display:block}
-form,.done{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;max-width:640px}
+@property --a{syntax:"<color>";inherits:true;initial-value:#ffc371}
+@property --b{syntax:"<color>";inherits:true;initial-value:#ff8a3d}
+:root{color-scheme:dark;--a:#a8e063;--b:#3cb371;--bg:#070a09;--card:#121815d9;--line:#ffffff1f;--ink:#f5f9f5;--sub:#b3c1b7;--teal:#4fe0c0;transition:--a 1s,--b 1s}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 ui-rounded,-apple-system,system-ui,"Segoe UI",sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-10%;z-index:-2;background:radial-gradient(45% 50% at 78% 30%,color-mix(in srgb,var(--b) 38%,transparent),transparent),radial-gradient(50% 45% at 12% 85%,color-mix(in srgb,var(--a) 20%,transparent),transparent);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(-4%,5%,0) scale(1.08)}}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}a{color:var(--teal)}button{font:inherit;color:inherit}
+h1{font-size:clamp(3rem,8vw,5.4rem);line-height:1;letter-spacing:-.035em;margin:0 0 18px}h2{font-size:clamp(2rem,5.4vw,3.3rem);line-height:1.08;letter-spacing:-.025em;margin:0;text-align:center}
+.g{background:linear-gradient(90deg,var(--a),var(--b),var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(1.25);animation:sheen 6s linear infinite}@keyframes sheen{to{background-position:200%}}
+p{margin:0 0 12px}.sub{color:var(--sub)}.small{font-size:.85rem;color:var(--sub);margin:14px 0 0}
+header{display:flex;align-items:center;gap:12px;padding:20px 0;font-weight:700;font-size:1.15rem}header img{border-radius:10px}
+.btn{display:inline-block;background:linear-gradient(90deg,#ff8a2b,#ff3f74);color:#fff;font-weight:700;text-decoration:none;border:0;border-radius:99px;padding:15px 28px;cursor:pointer;text-shadow:0 1px 2px #0006;box-shadow:0 8px 30px #ff4f5a55;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 12px 40px #ff4f5a88}.btn:active{transform:scale(.97)}
+.btn:disabled{background:#2a352d;color:var(--sub);text-shadow:none;box-shadow:none;cursor:not-allowed;transform:none}.quiet{background:#ffffff14;border:1px solid #ffffff40;box-shadow:none;margin-left:8px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}[hidden]{display:none!important}
+.hero{display:grid;grid-template:"copy stage" auto "cta stage" 1fr/1fr 1fr;column-gap:30px;padding:0 0 70px}.copy{grid-area:copy;align-self:end;padding-top:50px}.cta{grid-area:cta;padding-top:18px}
+.stage{grid-area:stage;text-align:center;position:relative}
+.plant{position:relative;display:block;width:min(100%,430px);height:clamp(330px,60vh,520px);margin:auto;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.plant::before{content:"";position:absolute;inset:4% 0 0;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--a) 55%,transparent),transparent);animation:breathe 4s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.1);opacity:.7}}
+.rays{position:absolute;inset:-6%;background:repeating-conic-gradient(color-mix(in srgb,var(--a) 34%,transparent) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(closest-side,#000 25%,transparent);mask:radial-gradient(closest-side,#000 25%,transparent);animation:spin 50s linear infinite;opacity:.55}@keyframes spin{to{transform:rotate(1turn)}}
+.plant img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;transform-origin:50% 97%;filter:drop-shadow(0 18px 22px #0009)}
+.idle{animation:sway 4s ease-in-out infinite}@keyframes sway{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg) scaleY(1.015)}}
+.pop{animation:pop .8s cubic-bezier(.2,1.5,.4,1)}@keyframes pop{0%{transform:scale(.72,.55);filter:brightness(3) drop-shadow(0 0 40px #fff)}45%{transform:scale(.94,1.12);filter:brightness(1.5)}70%{transform:scale(1.05,.96)}100%{transform:none}}
+.gone{animation:gone .3s forwards}@keyframes gone{to{transform:scale(1.1,.7);opacity:0;filter:brightness(4)}}
+.day{font-weight:800;font-size:1.7rem;line-height:1.2;margin:10px 0 0;font-variant-numeric:tabular-nums}.form{color:var(--a);font-weight:700;margin:0 0 12px;filter:brightness(1.2)}
+.pill{position:relative;overflow:hidden;width:min(100%,360px);height:66px;border-radius:99px;border:1px solid #ffffff30;background:#23282b;font-weight:700;font-size:1.15rem;cursor:pointer;box-shadow:0 12px 34px #0007;transition:transform .15s}.pill:active{transform:scale(.96)}
+.pill::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ff7a1a,#ff3f74);transform:translateX(-101%)}.pill.on::before{transform:none;transition:transform .35s ease-out}.pill span{position:relative;display:block;padding:0 62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill i{position:absolute;right:9px;top:8px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:1.6rem;line-height:1;background:#ffffff1c;border:2px solid #ffffff55}.pill.on i{background:#fff;color:#ff5a3c}
+.pill:not(.used) i{animation:ping 1.6s infinite}@keyframes ping{0%{box-shadow:0 0 0 0 #ffffff80}100%{box-shadow:0 0 0 22px #fff0}}
+section{padding:70px 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chip{border:1px solid #ffffff38;border-radius:99px;background:#ffffff12;padding:11px 18px;font-weight:600;font-size:1.02rem;cursor:pointer;white-space:nowrap;transition:transform .2s,background .3s,border-color .3s}.chip:hover{transform:translateY(-3px);background:#ffffff22}
+.chip.sel,input#own.sel,input#own:focus{background:color-mix(in srgb,var(--a) 28%,transparent);border-color:var(--a)}input#own{width:158px;cursor:text;padding:11px 18px;border-radius:99px;background:#ffffff12;border:1px dashed #ffffff70}input#own::placeholder{color:var(--ink);opacity:.8}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:20px}.kind{border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:34px;padding:30px 24px 32px;text-align:center;background:radial-gradient(80% 60% at 50% 30%,color-mix(in srgb,var(--c) 30%,transparent),#ffffff08)}.kind img{height:230px;display:block;margin:0 auto 14px;transition:transform .5s cubic-bezier(.2,2,.4,1);transform-origin:50% 100%}.kind:hover img{transform:scale(1.07) rotate(-2deg)}.kind h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}.kind .chips{justify-content:center;margin-top:20px}
+.film{position:relative;width:min(100%,330px);margin:auto;border-radius:34px;transition:transform .3s}.film:hover{transform:scale(1.02)}
+.film::before{content:"";position:absolute;inset:-3px;border-radius:37px;background:conic-gradient(from var(--r,0deg),#ff8a2b,#ff3f74,#a18cd1,#4fe0c0,#a8e063,#ff8a2b);filter:blur(14px);opacity:.75}
+.film video{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:34px;background:#000}
+.play{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;border-radius:34px}.play::before{content:"";position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px;border-radius:50%;background:#ffffffe8;box-shadow:0 0 0 0 #fff8;animation:ping2 2s infinite}@keyframes ping2{to{box-shadow:0 0 0 34px #fff0}}.play::after{content:"";position:absolute;left:50%;top:50%;margin:-18px 0 0 -11px;border:18px solid transparent;border-left:30px solid #ff4f5a;border-right:0}
+.forms{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
+.f{width:calc((100% - 60px)/6);border:1px solid var(--line);border-radius:22px;padding:14px 6px 12px;background:#ffffff0a;cursor:pointer;text-align:center;transition:transform .25s,background .5s,border-color .5s}
+.f:hover{transform:translateY(-6px)}.f img{width:100%;height:150px;object-fit:contain;object-position:bottom;display:block;filter:brightness(0) opacity(.55) drop-shadow(0 0 1px #fff);transition:filter .6s;transform-origin:50% 100%}.f:hover img{filter:brightness(0) opacity(.8) drop-shadow(0 0 5px var(--c))}
+.f b{display:block;margin-top:8px;font-size:1rem}.f small{color:var(--sub);font-size:.82rem}
+.f.met{background:radial-gradient(90% 70% at 50% 45%,color-mix(in srgb,var(--c) 32%,transparent),#ffffff0a);border-color:color-mix(in srgb,var(--c) 60%,transparent)}.f.met img{filter:none}.f.met:hover img{animation:hop .5s}@keyframes hop{40%{transform:translateY(-12px) scaleY(1.06)}}
+.count{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;margin:12px 0 0;color:var(--sub)}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;perspective:1100px}.shots img{width:100%;height:auto;border-radius:24px;border:1px solid var(--line);display:block;transition:transform .25s ease-out,box-shadow .25s;will-change:transform}.shots img:hover{box-shadow:0 26px 60px #000a,0 0 50px color-mix(in srgb,var(--b) 40%,transparent)}
+.fb{display:grid;grid-template-columns:1fr 300px;gap:36px;align-items:end;max-width:960px;margin:36px auto 0}
+form,.done{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:28px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}.done{text-align:center;padding:60px 28px}
 fieldset{border:0;padding:0;margin:0 0 20px}legend,label.t{font-weight:700;padding:0;margin-bottom:8px;display:block}
-.feel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.feel label{position:relative;text-align:center;border:1px solid var(--line);border-radius:18px;padding:12px 6px;cursor:pointer;font-size:.95rem}.feel span{display:block;font-size:2rem;line-height:1.3}
-.feel input{position:absolute;opacity:0}.feel label:has(:checked){border-color:var(--green);background:#7fe07a1f}.feel label:has(:focus-visible){outline:3px solid var(--teal)}
-textarea,input[type=text],input[type=email]{width:100%;background:#0d120f;color:var(--ink);border:1px solid #55665a;border-radius:14px;padding:13px;font:inherit}textarea{min-height:130px;resize:vertical}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-.hp{position:absolute;left:-9999px}#status{margin:14px 0}#status:empty{margin:0 0 14px}[hidden]{display:none!important}
-footer{border-top:1px solid var(--line);padding:28px 0 50px;color:var(--sub);font-size:.9rem}
-@media(max-width:780px){.hero{grid-template-columns:1fr;padding-bottom:50px}.grow{grid-template-columns:repeat(3,1fr);row-gap:26px}.grow img,.grow li img{height:130px!important}.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-22px;padding-right:22px}.shots img{width:68vw;max-width:270px;flex:none;scroll-snap-align:start}section{padding:48px 0}.quiet{margin:10px 0 0}}
-@media(max-width:440px){.two{grid-template-columns:1fr}form,.done{padding:20px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.feel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.feel label{position:relative;text-align:center;border:1px solid var(--line);border-radius:20px;padding:12px 6px;cursor:pointer;font-size:.95rem;transition:transform .2s,background .2s}.feel span{display:block;font-size:2.4rem;line-height:1.3;transition:transform .25s cubic-bezier(.2,2,.4,1)}.feel label:hover span{transform:scale(1.2) rotate(-6deg)}
+.feel input{position:absolute;opacity:0}.feel label:has(:checked){border-color:var(--a);background:color-mix(in srgb,var(--a) 20%,transparent)}.feel label:has(:checked) span{transform:scale(1.25)}.feel label:has(:focus-visible){outline:3px solid var(--teal)}
+textarea,input[type=text],input[type=email]{width:100%;background:#0009;color:var(--ink);border:1px solid #66756b;border-radius:16px;padding:13px;font:inherit}textarea{min-height:120px;resize:vertical;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.hp{position:absolute;left:-9999px}#status{margin:14px 0 0}#status:empty{display:none}
+.buddy{height:400px;width:100%;cursor:pointer}
+footer{padding:28px 0 50px;color:var(--sub);font-size:.9rem;text-align:center}
+@media(max-width:800px){.wrap{overflow-x:clip}.hero{grid-template:"copy" "stage" "cta"/minmax(0,1fr);padding-bottom:30px;text-align:center}.copy{padding-top:6px}h1{margin-bottom:10px}.plant{height:min(34vh,320px)}.cta{padding-top:26px}#pick{justify-content:center;gap:8px}#pick .chip{padding:9px 14px;font-size:1rem}input#own{width:140px}.kinds{grid-template-columns:1fr}.kind img{height:170px}
+.f{width:calc((100% - 20px)/3)}.forms{gap:10px}.f img{height:112px}section{padding:46px 0}
+.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:6px 22px}.shots img{width:68vw;max-width:270px;flex:none;scroll-snap-align:center}
+.fb{grid-template-columns:1fr;gap:0;margin-top:14px}.buddy{height:190px;grid-row:1}form,.done{padding:20px}}
+@media(max-width:440px){.two{grid-template-columns:1fr}.quiet{margin:10px 0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body><div class="wrap">
+<body><canvas id="sky" aria-hidden="true"></canvas><div class="wrap">
 <header><img src="img/icon.png" alt="" width="42" height="42">TapSprout</header>
 <main>
-<div class="hero"><div>
-  <h1>Tap daily.<br><span class="g">Watch it grow.</span></h1>
-  <p class="sub">A habit app for iPhone. One tap a day grows your Sproutling.</p>
-  <p>🔒 No account. No ads. No tracking.</p>
+<div class="hero">
+  <div class="copy"><h1>Build a habit.<br><span class="g">Watch it grow.</span></h1>
+  <p class="sub">Pick one. Tap it once a day.</p>
+  <div class="chips" id="pick"><button class="chip" data-h="Meditate">🧘 Meditate</button><button class="chip" data-h="Read">📚 Read</button><button class="chip" data-h="Run">🏃 Run</button><button class="chip" data-h="Drink water">💧 Water</button><input type="text" class="chip" id="own" maxlength="24" placeholder="✏️ Your own" aria-label="Type your own habit" autocomplete="off"></div></div>
+  <div class="stage">
+    <button class="plant" id="plant" aria-label="Tap the Sproutling to grow it"><span class="rays"></span><img src="img/f00.webp" alt="" class="idle"></button>
+    <p class="day" id="day">Day 1</p><p class="form" id="form" aria-live="polite">Seed</p>
+    <button class="pill" id="pill"><span id="habit">Meditate</span><i aria-hidden="true">+</i></button>
+  </div>
+  <div class="cta"><p>🔒 No account. No ads. No tracking.</p>
   <!-- When TapSprout replaces Tapstreak on the App Store: change the button to "Get TapSprout" and delete "Listed as Tapstreak for now." below. -->
-  <p style="margin-top:26px"><a class="btn" href="https://apps.apple.com/app/id6816573986">See it on the App Store</a> <a class="btn quiet" href="#feedback">Give feedback</a></p>
-  <p class="small">Listed as Tapstreak for now. iOS 17 or later. Not in the EU yet.</p>
-</div><video src="film.mp4" poster="img/film.jpg" controls playsinline preload="none" aria-label="TapSprout launch film, 45 seconds"></video></div>
+  <p style="margin-top:18px"><a class="btn" href="https://apps.apple.com/app/id6816573986">See it on the App Store</a> <a class="btn quiet" href="#feedback">Give feedback</a></p>
+  <p class="small">Listed as Tapstreak for now. iOS 17 or later. Not in the EU yet.</p></div>
+</div>
+
+<section aria-label="Good and bad habits"><div class="kinds">
+  <div class="kind" style="--c:#a8e063"><img src="img/habit-good.webp" alt="" loading="lazy"><h2>Build good ones.</h2><div class="chips"><button class="chip" data-h="Journal">✍️ Journal</button><button class="chip" data-h="Push-ups">💪 Push-ups</button><button class="chip" data-h="Sleep early">😴 Sleep early</button><button class="chip" data-h="Call Mom">📞 Call Mom</button></div></div>
+  <div class="kind" style="--c:#ff5c86"><img src="img/habit-bad.webp" alt="" loading="lazy"><h2>Break bad ones.</h2><div class="chips"><button class="chip" data-h="No smoking">🚭 Smoking</button><button class="chip" data-h="No soda">🥤 Soda</button><button class="chip" data-h="No vaping">💨 Vaping</button><button class="chip" data-h="No doomscrolling">📱 Doomscrolling</button></div></div>
+</div></section>
 
 <section><h2>From a seed <span class="g">to a legend.</span></h2>
-<ul class="grow">
-<li><img src="img/day1.webp" alt="A sleeping seed in a pot" loading="lazy"><b>Day 1</b></li>
-<li><img src="img/day7.webp" alt="A sprout hatching from its seed" loading="lazy"><b>Day 7</b></li>
-<li><img src="img/day30.webp" alt="A small leafy Sproutling with a moon pendant" loading="lazy"><b>Day 30</b></li>
-<li><img src="img/day100.webp" alt="A Sproutling crowned with a sunflower" loading="lazy"><b>Day 100</b></li>
-<li><img src="img/day250.webp" alt="A Sproutling with wings of flame" loading="lazy"><b>Day 250</b></li>
-<li><img src="img/day1000.webp" alt="A Sproutling in a gown of petals under blossoming branches" loading="lazy"><b>Day 1,000</b></li></ul></section>
+<p class="count" id="count" aria-live="polite"></p><div class="forms" id="forms"></div></section>
 
-<section aria-label="Screenshots">
-<div class="shots">
+<section aria-label="Launch film"><div class="film"><video id="film" src="film.mp4" poster="img/film.jpg" playsinline preload="none" aria-label="TapSprout launch film, 45 seconds"></video><button class="play" id="play" aria-label="Play the film"></button></div></section>
+
+<section aria-label="Screenshots"><div class="shots" id="shots">
 <img src="img/widget.webp" width="598" height="1300" loading="lazy" alt="Right on your Home Screen: tap a widget to mark a habit done. Lock Screen and Apple Watch too.">
 <img src="img/comic.webp" width="598" height="1300" loading="lazy" alt="Every award unlocks a comic: 16 animated stories with voice-over.">
 <img src="img/stone.webp" width="598" height="1300" loading="lazy" alt="Missed a day? Save your streak. Earn tokens and spend them on Freeze Stones.">
 <img src="img/private.webp" width="598" height="1300" loading="lazy" alt="Your habits stay private: on your device, no account, no ads, no tracking."></div></section>
 
 <section id="feedback"><h2>Share your <span class="g">feedback.</span></h2>
+<div class="fb"><div>
 <p class="done" id="soon">The feedback form opens here soon.</p>
 <form id="f" hidden novalidate>
   <fieldset><legend>How is it going?</legend><div class="feel">
@@ -86,14 +127,122 @@ footer{border-top:1px solid var(--line);padding:28px 0 50px;color:var(--sub);fon
   <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
   <button class="btn" id="send" disabled aria-describedby="status">Send feedback</button>
   <p id="status" role="status" class="sub"></p>
-  <p class="small" style="margin:0">Only I see what you send and which link you came from.</p>
 </form>
-<div class="done" id="thanks" tabindex="-1" hidden><h3 style="margin:0 0 6px;font-size:1.4rem">Thank you! 🌱</h3><button class="btn quiet" style="margin:0" id="again">Send another</button></div>
+<div class="done" id="thanks" tabindex="-1" hidden><h3 style="margin:0 0 18px;font-size:2rem">Thank you! 🌱</h3><button class="btn quiet" style="margin:0" id="again">Send another</button></div>
+</div><button class="plant buddy" id="buddy" aria-hidden="true" tabindex="-1"><img src="img/f03.webp" alt="" class="idle" loading="lazy"></button></div>
 </section>
 </main>
 <footer>© 2026 Alborz Geramifard · <a href="https://alborz-geramifard.com/tracker-privacy/">Privacy policy</a></footer>
 </div>
 <script>
+// The show: every form with its day and colors, as in the app (Shared/Milestones.swift).
+const fx = (() => {
+  const $ = id => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const FORMS = [["Seed",1,"#a8e063","#3cb371"],["Spark",3,"#ffc371","#ff8a3d"],["Ember",7,"#ff9a7a","#f5365c"],["Sprout",14,"#a8e063","#3cb371"],["Tide",21,"#6fe7f0","#1fa2ff"],["Moonrise",30,"#a9b3ff","#5b5fc7"],["Storm",50,"#c08aff","#6a2ee8"],["Summit",75,"#9cc3f0","#4b6cb7"],["Solar",100,"#ffe36e","#ffa43a"],["Aurora",150,"#5cf2a6","#6c3fd8"],["Crystal",200,"#c2fbff","#58c7f3"],["Phoenix",250,"#ffd452","#ff5e3a"],["Titan",300,"#b9cbdb","#4f6d8a"],["Crown",365,"#ffe29a","#e3a82b"],["Nebula",500,"#ff8ad8","#c0369f"],["Supernova",730,"#a3a0ff","#5a4be0"],["Infinity",1000,"#ff9a9e","#5ee7df"]];
+  const src = i => `img/f${String(i).padStart(2, "0")}.webp`;
+
+  /* sky: fireflies that lean toward the pointer, and bursts */
+  const cv = $("sky"), c = cv.getContext("2d"); let W, H, D, bits = [], mx = 0, my = 0, last = 0;
+  const size = () => { D = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; cv.width = W * D; cv.height = H * D; };
+  size(); addEventListener("resize", size);
+  addEventListener("pointermove", e => { mx = e.clientX / W - .5; my = e.clientY / H - .5; }, { passive: true });
+  const flies = Array.from({ length: 42 }, () => ({ x: Math.random(), y: Math.random(), z: .3 + Math.random() * .7, p: Math.random() * 7 }));
+  function frame(t) {
+    const dt = Math.min(.05, (t - last) / 1000); last = t;
+    c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, W, H);
+    c.fillStyle = "#fff6c8";
+    for (const f of flies) {
+      f.y = (f.y - dt * .012 * f.z + 1) % 1;
+      c.globalAlpha = (.18 + .3 * Math.sin(t / 900 + f.p) ** 2) * f.z;
+      c.beginPath(); c.arc(f.x * W + Math.sin(t / 2300 + f.p) * 18 + mx * 46 * f.z, f.y * H + my * 46 * f.z, 2.1 * f.z, 0, 7); c.fill();
+    }
+    bits = bits.filter(b => (b.l -= dt) > 0);
+    for (const b of bits) {
+      b.vy += 620 * dt; b.vx *= .985; b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.w * dt;
+      c.save(); c.globalAlpha = Math.min(1, b.l * 1.6); c.translate(b.x, b.y); c.rotate(b.r); c.fillStyle = b.c;
+      if (b.e) { c.font = "26px serif"; c.fillText(b.e, -13, 9); }
+      else if (b.leaf) { c.beginPath(); c.ellipse(0, 0, b.s, b.s * .45, 0, 0, 7); c.fill(); }
+      else { c.beginPath(); for (let k = 0; k < 8; k++) { const q = k % 2 ? b.s * .3 : b.s; c.lineTo(Math.cos(k * Math.PI / 4) * q, Math.sin(k * Math.PI / 4) * q); } c.fill(); }
+      c.restore();
+    }
+    requestAnimationFrame(frame);
+  }
+  if (!calm) requestAnimationFrame(frame);
+  function burst(x, y, colors, n = 46, emoji) {
+    if (calm) return;
+    for (let i = 0; i < n; i++) { const a = Math.random() * 6.3, v = 140 + Math.random() * 460;
+      bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 240, r: a, w: 8 * Math.random() - 4, l: .5 + Math.random() * .9, s: 5 + Math.random() * 9, leaf: i % 2, c: colors[i % colors.length], e: emoji && i % 3 === 0 ? emoji : "" }); }
+  }
+  const from = (el, i, n, e) => { const r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height * .55, [FORMS[i][2], FORMS[i][3], "#ffffff"], n, e); };
+  const finale = () => { for (let i = 0; i < 6; i++) setTimeout(() => burst(W * (.15 + Math.random() * .7), H * (.2 + Math.random() * .4), [FORMS[i * 2 + 4][2], FORMS[i * 2 + 4][3], "#fff"], 26), i * 230); };
+
+  function swap(box, i) { // the old form flashes away as the new one springs up
+    const old = box.querySelector("img:not(.gone)"), im = new Image(); im.alt = ""; im.src = src(i);
+    old.className = "gone"; setTimeout(() => old.remove(), calm ? 0 : 300);
+    im.className = "pop"; im.onanimationend = () => im.className = "idle"; box.append(im);
+  }
+
+  /* collection */
+  const met = new Set(), cards = FORMS.map(([name, day, a], i) => {
+    const b = document.createElement("button"); b.className = "f"; b.style.setProperty("--c", a); b.setAttribute("aria-label", `Meet the day ${day} form`);
+    b.innerHTML = `<img src="${src(i)}" alt="" loading="lazy"><b>?</b><small>Day ${day.toLocaleString("en-US")}</small>`;
+    b.onclick = () => { meet(i); from(b, i, 26); }; $("forms").append(b); return b;
+  });
+  function meet(i) {
+    if (met.has(i)) return; met.add(i);
+    cards[i].classList.add("met"); cards[i].querySelector("b").textContent = FORMS[i][0]; cards[i].setAttribute("aria-label", `${FORMS[i][0]}, day ${FORMS[i][1]}`);
+    $("count").textContent = `${met.size} / ${FORMS.length}`; if (met.size === FORMS.length) finale();
+  }
+  meet(0);
+
+  /* tap to grow */
+  let at = 0, timer, off;
+  function grow(fresh) { // fresh: back to a seed for a new habit, not a day done
+    const was = fresh ? 1 : FORMS[at][1]; at = (at + 1) % FORMS.length; const [name, day, a, b] = FORMS[at];
+    document.documentElement.style.setProperty("--a", a); document.documentElement.style.setProperty("--b", b);
+    swap($("plant"), at); if (!fresh) from($("plant"), at, 34); meet(at); $("form").textContent = name;
+    if (at === FORMS.length - 1) finale();
+    cancelAnimationFrame(timer); const t0 = performance.now();
+    (function tick(t) { const k = calm ? 1 : Math.min(1, Math.max(0, (t - t0) / 600)); $("day").textContent = "Day " + Math.round(was + (day - was) * k).toLocaleString("en-US"); if (k < 1) timer = requestAnimationFrame(tick); })(t0);
+    const p = $("pill"); if (fresh) { p.classList.remove("on"); p.querySelector("i").textContent = "+"; return; }
+    p.classList.add("used"); p.classList.remove("on"); void p.offsetWidth; p.classList.add("on"); p.querySelector("i").textContent = "✓";
+    clearTimeout(off); off = setTimeout(() => { p.classList.remove("on"); p.querySelector("i").textContent = "+"; }, 1100);
+    new Image().src = src((at + 1) % FORMS.length);
+  }
+  /* choose a habit: every habit starts as its own seed */
+  const chips = [...document.querySelectorAll(".chip[data-h]")], own = $("own");
+  function choose(name, chip) {
+    $("habit").textContent = name; chips.concat(own).forEach(x => x.classList.toggle("sel", x === chip));
+    if (at) { at = FORMS.length - 1; grow(true); }
+  }
+  for (const x of chips) x.onclick = () => {
+    own.value = ""; choose(x.dataset.h, x);
+    if (!$("pick").contains(x)) $("plant").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+    burst(...(r => [r.left + r.width / 2, r.top])(x.getBoundingClientRect()), ["#ffffff", FORMS[at][2]], 16);
+  };
+  own.oninput = () => choose(own.value.trim() || "Your habit", own);
+  own.onkeydown = e => { if (e.key === "Enter") { own.blur(); grow(); } };
+  chips[0].classList.add("sel");
+  $("pill").onclick = $("plant").onclick = () => grow(); new Image().src = src(1);
+
+  /* film */
+  const v = $("film"); $("play").onclick = () => { v.controls = true; v.play(); $("play").hidden = true; };
+  v.onended = () => { v.controls = false; v.load(); $("play").hidden = false; };
+
+  /* screenshots tilt under the pointer */
+  if (!calm && matchMedia("(hover: hover)").matches) for (const im of $("shots").children) {
+    im.onpointermove = e => { const r = im.getBoundingClientRect(); im.style.transform = `rotateY(${((e.clientX - r.left) / r.width - .5) * 16}deg) rotateX(${(.5 - (e.clientY - r.top) / r.height) * 10}deg) scale(1.04)`; };
+    im.onpointerleave = () => im.style.transform = "";
+  }
+
+  /* the Sproutling beside the form answers each face */
+  const mood = { "Love it": [8, "💛"], "It's okay": [5, ""], "Not for me": [0, ""] }; let now = 3;
+  const buddy = (i, n, e) => { if (i !== now) swap($("buddy"), now = i); if (n) from($("buddy"), i, n, e); };
+  $("f").addEventListener("change", e => { const m = mood[e.target.value]; if (e.target.name === "feeling" && m) buddy(m[0], m[0] ? 30 : 0, m[1]); });
+  $("buddy").onclick = () => from($("buddy"), now, 24, "💛");
+  return { thanks() { buddy(16, 60, "💛"); finale(); }, reset() { buddy(3, 0); } };
+})();
+
 // Google Sheet "TapSprout feedback" through its Apps Script web app (source: Marketing/site-feedback.gs in the app's repo).
 // While this is empty, the page says the form opens soon instead of losing anyone's message.
 const FEEDBACK_URL = "https://script.google.com/macros/s/AKfycbwdnkTnRsTWkZeMCQ9YgcOqYjSo1K6OHCWtBo9-lkgMof8MeROvnQ7CsZn7ZnfWlZlH/exec";
@@ -118,10 +267,10 @@ const FEEDBACK_URL = "https://script.google.com/macros/s/AKfycbwdnkTnRsTWkZeMCQ9
     try { // plain-text body: no CORS preflight, which Apps Script can't answer
       const r = await fetch(FEEDBACK_URL, { method: "POST", body: JSON.stringify({ ...d, from, id }) });
       if (!(await r.json()).ok) throw 0;
-      busy = false; form.reset(); id = newId(); update(); form.hidden = true; $("thanks").hidden = false; $("thanks").focus();
+      busy = false; form.reset(); id = newId(); update(); form.hidden = true; $("thanks").hidden = false; $("thanks").focus({ preventScroll: true }); fx.thanks();
     } catch { busy = false; status.textContent = "That didn't go through. Your message is still here, so please try again in a minute."; send.disabled = false; }
   });
-  $("again").onclick = () => { $("thanks").hidden = true; form.hidden = false; $("msg").focus(); };
+  $("again").onclick = () => { fx.reset(); $("thanks").hidden = true; form.hidden = false; $("msg").focus(); };
 })();
 </script>
 </body></html>
