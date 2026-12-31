@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
+<script>if (location.hash === "#feedback") location.replace("feedback/" + location.search); // links sent before the form had its own page</script>
 <title>TapSprout: build a habit, watch it grow</title>
-<meta name="description" content="Build a habit on iPhone. Tap once a day and your Sproutling grows with your streak. No account, no ads, no tracking.">
+<meta name="description" content="Build a habit on iPhone. Your Sproutling grows with the habits you complete. No account, no ads, no tracking.">
 <link rel="canonical" href="https://tapsprout.alborz-geramifard.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="TapSprout: build a habit, watch it grow">
-<meta property="og:description" content="Build a habit. Tap once a day and your Sproutling grows with your streak. No account, no ads, no tracking.">
+<meta property="og:description" content="Build a habit. Your Sproutling grows with the habits you complete. No account, no ads, no tracking.">
 <meta property="og:url" content="https://tapsprout.alborz-geramifard.com/">
 <meta property="og:image" content="https://tapsprout.alborz-geramifard.com/img/share-2.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -21,8 +22,8 @@
 <style>
 :root{color-scheme:dark;--bg:#0a0d0b;--card:#151b17;--line:#2a352d;--ink:#f3f7f3;--sub:#a9b7ad;--green:#7fe07a;--teal:#4fe0c0;--spring:cubic-bezier(.2,1.5,.4,1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip;scroll-snap-type:y mandatory}
-/* scrolling locks onto one section at a time; not while typing, when the keyboard moves the page */
-.hero,.step,.end,.fb{scroll-snap-align:start;scroll-snap-stop:always}footer{scroll-snap-align:end}html:has(form :focus){scroll-snap-type:none}
+/* scrolling locks onto one section at a time */
+.hero,.step,.end{scroll-snap-align:start;scroll-snap-stop:always}footer{scroll-snap-align:end}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 ui-rounded,-apple-system,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
 .wrap{max-width:1080px;margin:auto;padding:0 22px}a{color:var(--teal)}button{font:inherit;color:inherit}[hidden]{display:none!important}
 h1,h2{letter-spacing:-.03em;line-height:1.04;margin:0}h1{font-size:clamp(2.9rem,8vw,4.9rem);margin-bottom:18px}h2{font-size:clamp(2.1rem,5.6vw,3.7rem)}
@@ -30,7 +31,8 @@ h1,h2{letter-spacing:-.03em;line-height:1.04;margin:0}h1{font-size:clamp(2.9rem,
 p{margin:0 0 14px}.sub{color:var(--sub)}.small{font-size:.85rem;color:var(--sub)}:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .brand{display:flex;align-items:center;gap:.36em;margin-bottom:.5em;font-weight:700;letter-spacing:-.03em;line-height:1;font-size:clamp(2.5rem,6.6vw,4rem)}.brand img{width:1.62em;height:1.62em;border-radius:.37em;box-shadow:0 0 1.5em #ff6a3d73}
 .btn{display:inline-block;background:linear-gradient(90deg,#ff8a2b,#ff3f74);color:#fff;font-weight:700;text-decoration:none;border:0;border-radius:99px;padding:15px 28px;cursor:pointer;text-shadow:0 1px 2px #0006;transition:transform .2s}.btn:hover{transform:scale(1.04)}.btn:active{transform:scale(.97)}
-.btn:disabled{background:#2a352d;color:var(--sub);text-shadow:none;cursor:not-allowed;transform:none}.quiet{background:none;border:1px solid #55665a;margin-left:8px}
+.tabs{display:flex;width:max-content;gap:4px;padding:4px;border-radius:99px;background:#1b231e;border:1px solid var(--line);font-size:1rem;font-weight:700;line-height:1.3}.tabs a{color:var(--sub);text-decoration:none;padding:9px 20px;border-radius:99px}.tabs a:hover{color:var(--ink)}.tabs [aria-current]{background:var(--ink);color:var(--bg)!important}
+body>.tabs{position:absolute;z-index:10;top:max(16px,env(safe-area-inset-top));left:50%;translate:-50%}
 .hero{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:36px;align-items:center;padding:24px 0;margin-right:calc(-1*clamp(0px,50vw - 560px,160px))}
 .hero .film{width:min(52vh,46vw,560px);width:min(52svh,46vw,560px)}/* nearly the window's height */.hero video{cursor:pointer;width:100%;aspect-ratio:9/16;border-radius:30px;border:1px solid var(--line);display:block;margin:auto;background:#000;box-shadow:0 0 110px #4fe07a33}
 .rise{animation:rise .8s both cubic-bezier(.2,.8,.2,1);animation-delay:calc(var(--d,0)*.1s)}@keyframes rise{from{opacity:0;transform:translateY(26px)}}
@@ -112,35 +114,25 @@ p{margin:0 0 14px}.sub{color:var(--sub)}.small{font-size:.85rem;color:var(--sub)
 .watch .scene{padding:15cqw 6cqw 0;font-size:8.6cqw}.watch .scene::before{left:auto;right:12cqw;top:3cqw;font-size:8cqw}.watch .row{height:22cqw;line-height:22cqw;margin-top:3.4cqw;border-radius:12cqw}.watch .row i{width:16cqw;height:16cqw;line-height:16cqw;right:3cqw;top:3cqw;font-size:10cqw}.watch .row.open i{line-height:14cqw}
 
 .end{text-align:center;padding:40px 0;min-height:100vh;min-height:100svh;display:grid;place-items:center}.end img{border-radius:28px;margin-bottom:22px;box-shadow:0 0 90px #ff6a3d66}.see .end-in{animation:rise .8s both}.end h2{margin-bottom:28px}
-section.fb{padding:64px 0;border-top:1px solid var(--line)}.fbg{display:grid;grid-template-columns:minmax(0,640px) 1fr;gap:30px;align-items:end;margin-top:20px}
-form,.done{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px}.done{text-align:center;padding:56px 26px}
-fieldset{border:0;padding:0;margin:0 0 20px}legend,label.t{font-weight:700;padding:0;margin-bottom:8px;display:block}
-.feel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.feel label{position:relative;text-align:center;border:1px solid var(--line);border-radius:18px;padding:12px 6px;cursor:pointer;font-size:.95rem}.feel span{display:block;font-size:2rem;line-height:1.3;transition:transform .25s var(--spring)}.feel label:hover span,.feel label:has(:checked) span{transform:scale(1.22)}
-.feel input{position:absolute;opacity:0}.feel label:has(:checked){border-color:var(--green);background:#7fe07a1f}.feel label:has(:focus-visible){outline:3px solid var(--teal)}
-textarea,input[type=text],input[type=email]{width:100%;background:#0d120f;color:var(--ink);border:1px solid #66756b;border-radius:14px;padding:13px;font:inherit}textarea{min-height:120px;resize:vertical;display:block}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.hp{position:absolute;left:-9999px}#status{margin:14px 0 0}#status:empty{display:none}
-#buddy{position:relative;height:290px;container-type:inline-size}#buddy img{inset:auto 0 0;height:100%}
 footer{border-top:1px solid var(--line);padding:28px 0 120px;color:var(--sub);font-size:.9rem}
 .bar{position:fixed;z-index:20;left:50%;bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;padding:8px 8px 8px 12px;border-radius:99px;background:#1b231ee6;border:1px solid #ffffff2e;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-weight:700;translate:-50% 160%;visibility:hidden;transition:translate .5s cubic-bezier(.2,.9,.2,1),visibility .5s}.bar.show{translate:-50% 0;visibility:visible}.bar img{border-radius:9px}.bar .btn{padding:10px 20px}
-#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
-@media(min-width:801px){.bar{left:max(22px,50vw - 518px);translate:0 160%}.bar.show{translate:0 0}}
-@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr);gap:26px;padding:28px 0 30px}.hero .film{width:min(100vw - 16px,53vh);width:min(100vw - 16px,53svh);justify-self:center;margin:0 -14px}.hero video{scroll-snap-align:center;scroll-snap-stop:always}
+@media(min-width:801px){body>.tabs{left:max(22px,50vw - 518px);translate:0}.bar{left:max(22px,50vw - 518px);translate:0 160%}.bar.show{translate:0 0}}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr);gap:26px;padding:84px 0 30px}.hero .film{width:min(100vw - 16px,53vh);width:min(100vw - 16px,53svh);justify-self:center;margin:0 -14px}.hero video{scroll-snap-align:center;scroll-snap-stop:always}
 .tour{grid-template-columns:minmax(0,1fr)}.stick,.steps{grid-column:1}.stick{place-items:start center;padding-top:16px}.stick::before{top:0}.phone{--h:min(66vh,66svh,100svh - 265px,560px)}.watch{top:19svh;width:min(56vw,30svh)}.dots{right:-10px;top:36%}
 .steps{position:relative;z-index:2;pointer-events:none}.step{justify-content:flex-end;text-align:center;padding-bottom:88px;opacity:0}.step p{margin-top:6px;font-size:1.05rem}.step h2{font-size:clamp(1.9rem,8.6vw,2.5rem)}
-.fbg{grid-template-columns:minmax(0,1fr);gap:0}#buddy{height:170px;grid-row:1}}
-@media(min-width:801px) and (max-width:1000px){.hero .quiet{margin:10px 0 0}}
-@media(max-width:440px){.two{grid-template-columns:1fr}form,.done{padding:20px}.quiet{margin:10px 0 0}}
+}
+@media(max-width:800px) and (max-height:600px){.hero{padding-top:70px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body><canvas id="sky" aria-hidden="true"></canvas><div class="wrap">
+<body><nav class="tabs" aria-label="Pages"><a href="./" aria-current="page">App</a><a href="feedback/">Feedback</a></nav><div class="wrap">
 <main>
 <div class="hero"><div>
   <div class="brand rise"><img src="img/icon.png" alt="" width="104" height="104">TapSprout</div>
   <h1 class="rise" style="--d:1">Build a habit.<br><span class="g">Watch it grow.</span></h1>
   <p class="sub rise" style="--d:2">A habit app for iPhone. One tap a day grows your Sproutling.</p>
   <p class="rise" style="--d:3">🔒 No account. No ads. No tracking.</p>
-  <p class="rise" style="--d:4;margin-top:26px"><a class="btn" id="get" href="https://apps.apple.com/app/id6816573986">Download on the App Store</a> <a class="btn quiet" href="#feedback">Give feedback</a></p>
+  <p class="rise" style="--d:4;margin-top:26px"><a class="btn" id="get" href="https://apps.apple.com/app/id6816573986">Download on the App Store</a></p>
   <p class="small rise" style="--d:5">iOS 17 or later. Not in the EU yet.</p>
 </div><div class="film rise" style="--d:3" id="stage"><video id="film" src="film.mp4" poster="img/film.jpg" preload="auto" playsinline tabindex="0" aria-label="The TapSprout film, 45 seconds. Press to pause or play."></video><i aria-hidden="true"></i></div></div>
 
@@ -161,7 +153,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 120px;color:var(--sub);fo
 <div class="scene s8"><div class="jar"><img src="img/f03.webp" alt="" class="idle"><b>🔒</b></div><div class="fact" style="--i:0">✓&nbsp; No account</div><div class="fact" style="--i:1">✓&nbsp; No ads</div><div class="fact" style="--i:2">✓&nbsp; No tracking</div></div></div></div><div class="watch"><div class="scene s7"><span class="row tap" style="--p:#ff7a1a;--q:#ff3f74;--w:.9s"><span>Meditate</span><i>✓</i></span><span class="row tap" style="--p:#7a3df0;--q:#c45cf0;--w:1.7s"><span>Workout</span><i>✓</i></span><span class="row open" style="--p:#1fa2ff;--q:#4fe0c0"><span>Read</span><i>+</i></span></div></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 <div class="steps">
 <div class="step" data-glow="#ff6a3d" style="--x:#ff8a2b;--y:#ff3f74"><h2>One tap. <b>Done.</b></h2><p>Tap your Sproutling. Today counts.</p></div>
-<div class="step" data-glow="#7fe07a" style="--x:#a8e063;--y:#4fe0c0"><h2>It grows <b>with your streak.</b></h2><p>What comes next? Keep going to find out.</p></div>
+<div class="step" data-glow="#7fe07a" style="--x:#a8e063;--y:#4fe0c0"><h2>It grows <b>with your taps.</b></h2><p>What comes next? Keep going to find out.</p></div>
 <div class="step" data-glow="#3fd16b" style="--x:#7fe07a;--y:#ff5c86"><h2>Build good habits. <b>Break bad ones.</b></h2><p>Daily, on set days, or a weekly goal.</p></div>
 <div class="step" data-glow="#8a5bff" style="--x:#36b8ff;--y:#c45cf0"><h2>Just tell Siri. <b>It's done.</b></h2></div>
 <div class="step" data-glow="#4f7bff" style="--x:#7cf0c8;--y:#6f9bff"><h2>Widgets for <b>every screen.</b></h2><p>No need to open the app.</p></div>
@@ -173,39 +165,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 120px;color:var(--sub);fo
 
 <section class="end" id="end"><div class="end-in"><img src="img/icon.png" alt="" width="120" height="120"><h2>Start with <span class="g">one tap.</span></h2><a class="btn" href="https://apps.apple.com/app/id6816573986">Download on the App Store</a></div></section>
 
-<section class="fb" id="feedback"><h2>Share your <span class="g">feedback.</span></h2>
-<div class="fbg"><div>
-<p class="done" id="soon">The feedback form opens here soon.</p>
-<form id="f" hidden novalidate>
-  <fieldset><legend>How is it going?</legend><div class="feel">
-    <label><input type="radio" name="feeling" value="Love it"><span aria-hidden="true">😍</span>Love it</label>
-    <label><input type="radio" name="feeling" value="It's okay"><span aria-hidden="true">🙂</span>It's okay</label>
-    <label><input type="radio" name="feeling" value="Not for me"><span aria-hidden="true">😕</span>Not for me</label></div></fieldset>
-  <label class="t" for="msg">Your feedback</label>
-  <textarea id="msg" name="msg" maxlength="2000" dir="auto" required></textarea>
-  <div class="two"><div><label class="t" for="name">Name <span class="small">optional</span></label><input type="text" id="name" name="name" maxlength="60" dir="auto" autocomplete="name"></div>
-  <div><label class="t" for="email">Email <span class="small">optional</span></label><input type="email" id="email" name="email" maxlength="120" autocomplete="email"></div></div>
-  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <button class="btn" id="send" disabled aria-describedby="status">Send feedback</button>
-  <p id="status" role="status" class="sub"></p>
-</form>
-<div class="done" id="thanks" tabindex="-1" hidden><h3 style="margin:0 0 18px;font-size:2rem">Thank you! 🌱</h3><button class="btn quiet" style="margin:0" id="again">Send another</button></div>
-</div><div class="plant" id="buddy" aria-hidden="true"><img src="img/f03.webp" alt="" class="idle"></div></div>
-</section>
 </main>
 <footer>© 2026 Alborz Geramifard · <a href="https://alborz-geramifard.com/tracker-privacy/">Privacy policy</a></footer>
 </div>
 <div class="bar" id="bar"><img src="img/icon.png" alt="" width="36" height="36">TapSprout<a class="btn" href="https://apps.apple.com/app/id6816573986">Download</a></div>
 <script>
-const fx = (() => {
+(() => {
   const $ = id => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const src = i => `img/f0${i}.webp`;
-  function swap(box, i) { // the old picture flashes away as the new one springs up
-    const old = box.querySelector(":scope > :not(.gone)"), el = document.createElement("img");
-    el.alt = ""; el.src = src(i);
-    old.className = "gone"; setTimeout(() => old.remove(), calm ? 0 : 300);
-    el.className = "pop"; el.onanimationend = () => el.className = "idle"; box.append(el);
-  }
 
   /* scroll tour: the step nearest the middle of the window picks the scene */
   const steps = [...document.querySelectorAll(".step")], dots = [...document.querySelectorAll(".dots i")], stick = $("stick");
@@ -268,7 +234,7 @@ const fx = (() => {
 
   /* the download bar: only while no other download button is on screen */
   const seen = new Set(), bar = new IntersectionObserver(es => { es.forEach(e => seen[e.isIntersecting ? "add" : "delete"](e.target)); $("bar").classList.toggle("show", !seen.size); }, { rootMargin: "-90px 0px" });
-  [$("get"), $("end"), $("feedback")].forEach(x => bar.observe(x));
+  [$("get"), $("end")].forEach(x => bar.observe(x));
   new IntersectionObserver(([e]) => e.isIntersecting && $("end").classList.add("see"), { threshold: .3 }).observe($("end"));
   /* The two films with sound: the promo and the level-up. They start by themselves. Where the browser refuses sound
      before the first tap or key, they play silently until then, and it switches the sound on. The play button shows only when the promo isn't playing. */
@@ -311,9 +277,9 @@ const fx = (() => {
   }
 
   /* wheel and trackpad: one push, one section. Without this a mouse's notch is too small to leave a section and springs back */
-  const rooms = [...document.querySelectorAll(".hero,.step,.end,.fb,footer")]; let wheeled = 0, size = 0, peak = 0, spent = false, inside = false, busy = 0;
+  const rooms = [...document.querySelectorAll(".hero,.step,.end,footer")]; let wheeled = 0, size = 0, peak = 0, spent = false, inside = false, busy = 0;
   addEventListener("wheel", e => {
-    if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY) || document.activeElement.closest("form")) return;
+    if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     const t = e.timeStamp, d = Math.abs(e.deltaY), down = e.deltaY > 0, H = innerHeight;
     if (t - wheeled > (d < peak * .6 ? 500 : 140) || d > size * 1.5 + 10) { spent = inside = false; peak = 0; } /* a fading glide may stutter on a busy computer */ wheeled = t; size = d; peak = Math.max(peak, d); // else the same push, or its glide
     if (t < busy || spent) return e.preventDefault();
@@ -325,52 +291,7 @@ const fx = (() => {
     scrollTo({ top: to.matches("footer") ? document.body.scrollHeight : Math.round(to.getBoundingClientRect().top + scrollY), behavior: calm ? "auto" : "smooth" });
   }, { passive: false });
 
-  /* confetti, drawn only while there is some */
-  const cv = $("sky"), c = cv.getContext("2d"); let bits = [], last = 0;
-  function frame(t) {
-    const dt = Math.min(.05, (t - last) / 1000); last = t; c.clearRect(0, 0, cv.width, cv.height);
-    bits = bits.filter(b => (b.l -= dt) > 0);
-    for (const b of bits) { b.vy += 620 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.w * dt;
-      c.save(); c.globalAlpha = Math.min(1, b.l * 1.6); c.translate(b.x, b.y); c.rotate(b.r); c.fillStyle = b.c; c.beginPath(); c.ellipse(0, 0, b.s, b.s * .45, 0, 0, 7); c.fill(); c.restore(); }
-    if (bits.length) requestAnimationFrame(frame);
-  }
-  function burst(el, n) {
-    if (calm) return; const r = el.getBoundingClientRect(); if (!bits.length) { cv.width = innerWidth; cv.height = innerHeight; last = performance.now(); requestAnimationFrame(frame); }
-    for (let i = 0; i < n; i++) { const a = Math.random() * 6.3, v = 120 + Math.random() * 420; bits.push({ x: r.left + r.width / 2, y: r.top + r.height * .5, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 260, r: a, w: 8 * Math.random() - 4, l: .7 + Math.random(), s: 5 + Math.random() * 7, c: ["#7fe07a", "#4fe0c0", "#ffc371", "#ff5c86", "#fff"][i % 5] }); }
-  }
-  let mood = 3; const buddy = i => { if (i !== mood) swap($("buddy"), mood = i); };
-  $("f").addEventListener("change", e => { if (e.target.name === "feeling") { buddy({ "Love it": 3, "It's okay": 2, "Not for me": 0 }[e.target.value]); if (e.target.value === "Love it") burst($("buddy"), 24); } });
-  return { thanks() { buddy(3); burst($("buddy"), 80); }, reset() { buddy(3); } };
 })();
 
-// Google Sheet "TapSprout feedback" through its Apps Script web app (source: Marketing/site-feedback.gs in the app's repo).
-// While this is empty, the page says the form opens soon instead of losing anyone's message.
-const FEEDBACK_URL = "https://script.google.com/macros/s/AKfycbwdnkTnRsTWkZeMCQ9YgcOqYjSo1K6OHCWtBo9-lkgMof8MeROvnQ7CsZn7ZnfWlZlH/exec";
-(() => {
-  const $ = id => document.getElementById(id), form = $("f"), status = $("status"), send = $("send");
-  if (!FEEDBACK_URL) return;
-  $("soon").hidden = true; form.hidden = false;
-  const from = (new URLSearchParams(location.search).get("from") || "").slice(0, 40); // e.g. ?from=linkedin
-  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-  let id = newId(); // kept until a message gets through, so a retry is never saved twice
-  const ready = () => !!form.querySelector("[name=feeling]:checked") && !!$("msg").value.trim();
-  let busy = false;
-  const update = () => { if (busy) return; send.disabled = !ready(); status.textContent = ""; };
-  form.addEventListener("input", update); addEventListener("pageshow", update); update();
-  form.addEventListener("submit", async e => {
-    e.preventDefault();
-    const d = Object.fromEntries(new FormData(form));
-    if (busy) return;
-    if (!ready()) return update();
-    if (!$("email").checkValidity()) { status.textContent = "That email doesn't look right."; $("email").focus(); return; }
-    busy = send.disabled = true; status.textContent = "Sending…";
-    try { // plain-text body: no CORS preflight, which Apps Script can't answer
-      const r = await fetch(FEEDBACK_URL, { method: "POST", body: JSON.stringify({ ...d, from, id }) });
-      if (!(await r.json()).ok) throw 0;
-      busy = false; form.reset(); id = newId(); update(); form.hidden = true; $("thanks").hidden = false; $("thanks").focus({ preventScroll: true }); fx.thanks();
-    } catch { busy = false; status.textContent = "That didn't go through. Your message is still here, so please try again in a minute."; send.disabled = false; }
-  });
-  $("again").onclick = () => { fx.reset(); $("thanks").hidden = true; form.hidden = false; $("msg").focus(); };
-})();
 </script>
 </body></html>

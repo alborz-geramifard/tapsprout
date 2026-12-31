@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>TapSprout: share your feedback</title>
+<meta name="description" content="Tell us how TapSprout is going. Name and email are optional.">
+<link rel="canonical" href="https://tapsprout.alborz-geramifard.com/feedback/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TapSprout: share your feedback">
+<meta property="og:description" content="Tell us how TapSprout is going. Name and email are optional.">
+<meta property="og:url" content="https://tapsprout.alborz-geramifard.com/feedback/">
+<meta property="og:image" content="https://tapsprout.alborz-geramifard.com/img/share-2.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:site_name" content="TapSprout">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0d0b">
+<link rel="icon" href="../img/icon.png"><link rel="apple-touch-icon" href="../img/icon.png">
+<style>
+:root{color-scheme:dark;--bg:#0a0d0b;--card:#151b17;--line:#2a352d;--ink:#f3f7f3;--sub:#a9b7ad;--green:#7fe07a;--teal:#4fe0c0;--spring:cubic-bezier(.2,1.5,.4,1)}
+*{box-sizing:border-box}html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 ui-rounded,-apple-system,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1080px;margin:auto;padding:0 22px}a{color:var(--teal)}button{font:inherit;color:inherit}[hidden]{display:none!important}
+h1{letter-spacing:-.03em;line-height:1.04;margin:0;font-size:clamp(2.1rem,5.6vw,3.7rem)}
+.g{background:linear-gradient(90deg,var(--green),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:0 0 14px}.sub{color:var(--sub)}.small{font-size:.85rem;color:var(--sub)}:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.btn{display:inline-block;background:linear-gradient(90deg,#ff8a2b,#ff3f74);color:#fff;font-weight:700;text-decoration:none;border:0;border-radius:99px;padding:15px 28px;cursor:pointer;text-shadow:0 1px 2px #0006;transition:transform .2s}.btn:hover{transform:scale(1.04)}.btn:active{transform:scale(.97)}
+.btn:disabled{background:#2a352d;color:var(--sub);text-shadow:none;cursor:not-allowed;transform:none}.quiet{background:none;border:1px solid #55665a;margin-left:8px}
+.tabs{display:flex;width:max-content;gap:4px;padding:4px;border-radius:99px;background:#1b231e;border:1px solid var(--line);font-size:1rem;font-weight:700;line-height:1.3}.tabs a{color:var(--sub);text-decoration:none;padding:9px 20px;border-radius:99px}.tabs a:hover{color:var(--ink)}.tabs [aria-current]{background:var(--ink);color:var(--bg)!important}.tabs{margin:max(16px,env(safe-area-inset-top)) auto 0}
+section.fb{padding:44px 0 64px}.fbg{display:grid;grid-template-columns:minmax(0,640px) 1fr;gap:30px;align-items:end;margin-top:20px}
+form,.done{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px}.done{text-align:center;padding:56px 26px}
+fieldset{border:0;padding:0;margin:0 0 20px}legend,label.t{font-weight:700;padding:0;margin-bottom:8px;display:block}
+.feel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.feel label{position:relative;text-align:center;border:1px solid var(--line);border-radius:18px;padding:12px 6px;cursor:pointer;font-size:.95rem}.feel span{display:block;font-size:2rem;line-height:1.3;transition:transform .25s var(--spring)}.feel label:hover span,.feel label:has(:checked) span{transform:scale(1.22)}
+.feel input{position:absolute;opacity:0}.feel label:has(:checked){border-color:var(--green);background:#7fe07a1f}.feel label:has(:focus-visible){outline:3px solid var(--teal)}
+textarea,input[type=text],input[type=email]{width:100%;background:#0d120f;color:var(--ink);border:1px solid #66756b;border-radius:14px;padding:13px;font:inherit}textarea{min-height:120px;resize:vertical;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.hp{position:absolute;left:-9999px}#status{margin:14px 0 0}#status:empty{display:none}
+#buddy{position:relative;height:290px;container-type:inline-size}#buddy img{position:absolute;inset:auto 0 0;width:100%;height:100%;object-fit:contain;object-position:bottom;transform-origin:50% 97%}
+.idle{animation:sway 4s ease-in-out infinite}@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}.pop{animation:pop .8s var(--spring)}@keyframes pop{0%{transform:scale(.7,.5);filter:brightness(3)}45%{transform:scale(.94,1.12);filter:brightness(1.4)}}.gone{animation:gone .3s forwards}@keyframes gone{to{transform:scale(1.1,.7);opacity:0;filter:brightness(4)}}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--sub);font-size:.9rem}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+@media(max-width:800px){section.fb{padding-top:28px}.fbg{grid-template-columns:minmax(0,1fr);gap:0}#buddy{height:170px;grid-row:1}}
+@media(max-width:440px){.two{grid-template-columns:1fr}form,.done{padding:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><canvas id="sky" aria-hidden="true"></canvas>
+<nav class="tabs" aria-label="Pages"><a href="../">App</a><a href="./" aria-current="page">Feedback</a></nav><div class="wrap">
+<main>
+<section class="fb" id="feedback"><h1>Share your <span class="g">feedback.</span></h1>
+<div class="fbg"><div>
+<p class="done" id="soon">The feedback form opens here soon.</p>
+<form id="f" hidden novalidate>
+  <fieldset><legend>How is it going?</legend><div class="feel">
+    <label><input type="radio" name="feeling" value="Love it"><span aria-hidden="true">😍</span>Love it</label>
+    <label><input type="radio" name="feeling" value="It's okay"><span aria-hidden="true">🙂</span>It's okay</label>
+    <label><input type="radio" name="feeling" value="Not for me"><span aria-hidden="true">😕</span>Not for me</label></div></fieldset>
+  <label class="t" for="msg">Your feedback</label>
+  <textarea id="msg" name="msg" maxlength="2000" dir="auto" required></textarea>
+  <div class="two"><div><label class="t" for="name">Name <span class="small">optional</span></label><input type="text" id="name" name="name" maxlength="60" dir="auto" autocomplete="name"></div>
+  <div><label class="t" for="email">Email <span class="small">optional</span></label><input type="email" id="email" name="email" maxlength="120" autocomplete="email"></div></div>
+  <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <button class="btn" id="send" disabled aria-describedby="status">Send feedback</button>
+  <p id="status" role="status" class="sub"></p>
+</form>
+<div class="done" id="thanks" tabindex="-1" hidden><h3 style="margin:0 0 18px;font-size:2rem">Thank you! 🌱</h3><button class="btn quiet" style="margin:0" id="again">Send another</button></div>
+</div><div id="buddy" aria-hidden="true"><img src="../img/f03.webp" alt="" class="idle"></div></div>
+</section>
+</main>
+<footer>© 2026 Alborz Geramifard · <a href="https://alborz-geramifard.com/tracker-privacy/">Privacy policy</a></footer>
+</div>
+<script>
+const fx = (() => {
+  const $ = id => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const src = i => `../img/f0${i}.webp`;
+  function swap(box, i) { // the old picture flashes away as the new one springs up
+    const old = box.querySelector(":scope > :not(.gone)"), el = document.createElement("img");
+    el.alt = ""; el.src = src(i);
+    old.className = "gone"; setTimeout(() => old.remove(), calm ? 0 : 300);
+    el.className = "pop"; el.onanimationend = () => el.className = "idle"; box.append(el);
+  }
+
+  /* confetti, drawn only while there is some */
+  const cv = $("sky"), c = cv.getContext("2d"); let bits = [], last = 0;
+  function frame(t) {
+    const dt = Math.min(.05, (t - last) / 1000); last = t; c.clearRect(0, 0, cv.width, cv.height);
+    bits = bits.filter(b => (b.l -= dt) > 0);
+    for (const b of bits) { b.vy += 620 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.w * dt;
+      c.save(); c.globalAlpha = Math.min(1, b.l * 1.6); c.translate(b.x, b.y); c.rotate(b.r); c.fillStyle = b.c; c.beginPath(); c.ellipse(0, 0, b.s, b.s * .45, 0, 0, 7); c.fill(); c.restore(); }
+    if (bits.length) requestAnimationFrame(frame);
+  }
+  function burst(el, n) {
+    if (calm) return; const r = el.getBoundingClientRect(); if (!bits.length) { cv.width = innerWidth; cv.height = innerHeight; last = performance.now(); requestAnimationFrame(frame); }
+    for (let i = 0; i < n; i++) { const a = Math.random() * 6.3, v = 120 + Math.random() * 420; bits.push({ x: r.left + r.width / 2, y: r.top + r.height * .5, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 260, r: a, w: 8 * Math.random() - 4, l: .7 + Math.random(), s: 5 + Math.random() * 7, c: ["#7fe07a", "#4fe0c0", "#ffc371", "#ff5c86", "#fff"][i % 5] }); }
+  }
+  let mood = 3; const buddy = i => { if (i !== mood) swap($("buddy"), mood = i); };
+  $("f").addEventListener("change", e => { if (e.target.name === "feeling") { buddy({ "Love it": 3, "It's okay": 2, "Not for me": 0 }[e.target.value]); if (e.target.value === "Love it") burst($("buddy"), 24); } });
+  return { thanks() { buddy(3); burst($("buddy"), 80); }, reset() { buddy(3); } };
+})();
+
+// Google Sheet "TapSprout feedback" through its Apps Script web app (source: Marketing/site-feedback.gs in the app's repo).
+// While this is empty, the page says the form opens soon instead of losing anyone's message.
+const FEEDBACK_URL = "https://script.google.com/macros/s/AKfycbwdnkTnRsTWkZeMCQ9YgcOqYjSo1K6OHCWtBo9-lkgMof8MeROvnQ7CsZn7ZnfWlZlH/exec";
+(() => {
+  const $ = id => document.getElementById(id), form = $("f"), status = $("status"), send = $("send");
+  if (!FEEDBACK_URL) return;
+  $("soon").hidden = true; form.hidden = false;
+  const from = (new URLSearchParams(location.search).get("from") || "").slice(0, 40); // e.g. ?from=linkedin
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  let id = newId(); // kept until a message gets through, so a retry is never saved twice
+  const ready = () => !!form.querySelector("[name=feeling]:checked") && !!$("msg").value.trim();
+  let busy = false;
+  const update = () => { if (busy) return; send.disabled = !ready(); status.textContent = ""; };
+  form.addEventListener("input", update); addEventListener("pageshow", update); update();
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    if (busy) return;
+    if (!ready()) return update();
+    if (!$("email").checkValidity()) { status.textContent = "That email doesn't look right."; $("email").focus(); return; }
+    busy = send.disabled = true; status.textContent = "Sending…";
+    try { // plain-text body: no CORS preflight, which Apps Script can't answer
+      const r = await fetch(FEEDBACK_URL, { method: "POST", body: JSON.stringify({ ...d, from, id }) });
+      if (!(await r.json()).ok) throw 0;
+      busy = false; form.reset(); id = newId(); update(); form.hidden = true; $("thanks").hidden = false; $("thanks").focus({ preventScroll: true }); fx.thanks();
+    } catch { busy = false; status.textContent = "That didn't go through. Your message is still here, so please try again in a minute."; send.disabled = false; }
+  });
+  $("again").onclick = () => { fx.reset(); $("thanks").hidden = true; form.hidden = false; $("msg").focus(); };
+})();
+</script>
+</body></html>
